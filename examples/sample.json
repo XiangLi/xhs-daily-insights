@@ -1,0 +1,134 @@
+{
+  "date": "2026-09-12",
+  "title": "周末看展体验 · 三馆对比",
+  "window": "2026-09-12 00:00 – 18:00  UTC+08:00",
+  "coverage": "虚构展馆与样本，仅用于演示筛选和统计。未连接线上平台。",
+  "keywords": [
+    "看展体验",
+    "预约",
+    "导览"
+  ],
+  "demo": true,
+  "records": [
+    {
+      "post_id": "A01",
+      "kind": "post",
+      "subject": "云岚馆",
+      "topic": "预约",
+      "text": "周末时段刚开放就显示约满。",
+      "sentiment": "negative",
+      "reason": "未能预约目标时段",
+      "region": "上海"
+    },
+    {
+      "post_id": "A01",
+      "kind": "comment",
+      "subject": "云岚馆",
+      "topic": "预约",
+      "text": "候补入口在哪一页？",
+      "sentiment": "neutral",
+      "reason": "仅询问操作路径",
+      "region": "江苏"
+    },
+    {
+      "post_id": "A01",
+      "kind": "comment",
+      "subject": "云岚馆",
+      "topic": "预约",
+      "text": "选完场次又回到首页，没能提交。",
+      "sentiment": "negative",
+      "reason": "提交流程中断",
+      "region": ""
+    },
+    {
+      "post_id": "A02",
+      "kind": "post",
+      "subject": "云岚馆",
+      "topic": "导览",
+      "text": "展签有大字版，站在后排也能看清。",
+      "sentiment": "positive",
+      "reason": "肯定展签易读性",
+      "region": "北京"
+    },
+    {
+      "post_id": "A02",
+      "kind": "comment",
+      "subject": "云岚馆",
+      "topic": "导览",
+      "text": "还是老样子吧。",
+      "sentiment": "uncertain",
+      "reason": "缺少指向明确的评价",
+      "region": ""
+    },
+    {
+      "post_id": "A03",
+      "kind": "post",
+      "subject": "云岚馆",
+      "topic": "动线",
+      "text": "展品好看，但二楼出口绕了好几圈才找到。",
+      "sentiment": "mixed",
+      "reason": "肯定展品且批评指引",
+      "region": "浙江"
+    },
+    {
+      "post_id": "B01",
+      "kind": "post",
+      "subject": "星屿馆",
+      "topic": "导览",
+      "text": "分区语音按展柜编号播放，很容易跟上。",
+      "sentiment": "positive",
+      "reason": "肯定语音导航",
+      "region": "广东"
+    },
+    {
+      "post_id": "B01",
+      "kind": "comment",
+      "subject": "星屿馆",
+      "topic": "导览",
+      "text": "字幕同步准确，静音也能看懂。",
+      "sentiment": "positive",
+      "reason": "认可字幕质量",
+      "region": "北京"
+    },
+    {
+      "post_id": "B02",
+      "kind": "post",
+      "subject": "星屿馆",
+      "topic": "排队",
+      "text": "预约后仍在入口排了四十分钟，等太久。",
+      "sentiment": "negative",
+      "reason": "明确抱怨等待过长",
+      "region": "上海"
+    },
+    {
+      "post_id": "B02",
+      "kind": "comment",
+      "subject": "星屿馆",
+      "topic": "排队",
+      "text": "工作日也要排这么久吗？",
+      "sentiment": "neutral",
+      "reason": "询问工作日状况",
+      "region": ""
+    },
+    {
+      "post_id": "C01",
+      "kind": "post",
+      "subject": "栖光馆",
+      "topic": "动线",
+      "text": "楼梯口就有清楚的分层地图，顺利看完全部展区。",
+      "sentiment": "positive",
+      "reason": "肯定指引",
+      "region": "江苏"
+    },
+    {
+      "post_id": "C01",
+      "kind": "comment",
+      "subject": "栖光馆",
+      "topic": "导览",
+      "text": "讲解细致，可惜临时取消了下午场。",
+      "sentiment": "mixed",
+      "reason": "认可讲解但遗憾场次取消",
+      "region": "四川"
+    }
+  ]
+}

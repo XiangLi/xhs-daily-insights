@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="@@LANG@@">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>XHS Daily Insights</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:#18253c;background:#f2f5f9}main{width:min(1170px,94%);margin:auto;padding:24px 0 50px}header{border-radius:20px;background:radial-gradient(ellipse at 94% 110%,#873152,transparent 54%),linear-gradient(110deg,#0a1528,#192c49);color:white;padding:30px 34px;position:relative;overflow:hidden}header:after{content:"";position:absolute;top:-50px;right:-90px;width:370px;height:285px;border-radius:50%;border:1px solid #ffffff35;box-shadow:0 0 0 21px #ffffff08,0 0 0 46px #ffffff08,0 0 0 75px #ffffff08;pointer-events:none}h1,h2,p{margin:0;overflow-wrap:anywhere}h1{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:12px 0}header p{font-size:14px;color:#cdd7ed;max-width:88%}.eyebrow{font-weight:700;letter-spacing:1.2px;color:#fff}b.logo{background:#fa3454;color:white;padding:5px 9px;border-radius:9px;margin-right:12px}h2{font-size:17px;margin-bottom:14px}.filters,.cards,.grid,.legend,.line{display:flex;gap:13px;flex-wrap:wrap}.filters{margin:17px 0}select,input,button{font:inherit;border:1px solid #dce3ec;background:white;border-radius:10px;padding:9px 13px;min-width:0;max-width:100%;color:inherit}input{flex:1 1 190px}select,button,summary{cursor:pointer}button[aria-pressed=true]{background:#17283f;color:white}.cards>div,section{background:white;border:1px solid #e2e8f0;border-radius:16px;padding:19px 23px;min-width:0;overflow-wrap:anywhere}.cards>div{flex:1 1 130px}.cards strong{display:block;font-size:32px;line-height:1.3;font-variant-numeric:tabular-nums}.cards>div:nth-child(3) strong{color:#d62e52}.cards span,small,footer{color:#58677c}.grid{margin:14px 0}.grid section{flex:1 1 325px}.grid section:first-child{flex:1.45 1 380px}.legend{font-size:13px;color:#52617a;margin-bottom:14px}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.line{justify-content:space-between;align-items:baseline;margin-top:12px}.bar{height:12px;background:#edf1f6;border-radius:6px;overflow:hidden;display:flex;margin:6px 0}details{border-top:1px solid #edf0f4;padding:13px 0}summary{font-weight:600}details p{margin:8px 0;color:#53637b}a{color:#1458a5}em{font-style:normal;display:inline-block;font-size:12px;letter-spacing:.2px;font-weight:700;padding:2px 9px;border-radius:6px;background:#edf1f7;margin-right:6px}.negative{background:#ffeaef;color:#b21c44}.positive{background:#e1f7f1;color:#08745e}.mixed{background:#fff1d8;color:#935311}.uncertain{background:#f2edff;color:#6640ac}footer{font-size:13px;padding:12px 3px}#evidence{margin-top:14px}#regions{margin-top:20px}#regions span{margin-right:15px}#evidence h2{margin-bottom:4px}@media(max-width:640px){header,section,.cards>div{padding:16px}.grid section,.grid section:first-child{flex-basis:100%}.filters>*{flex:1 1 44%}header p{max-width:100%}.cards>div{flex-basis:44%}main{padding-top:10px}.legend{gap:7px}}@media print{.filters{display:none}details{break-inside:avoid}}
+</style>
+<main>
+<header><div class="eyebrow"><b class="logo">XHS</b><span id="stamp"></span></div><h1 id="title"></h1><p id="window"></p><p id="scope"></p></header>
+<div class="filters"><select id="subject"></select><select id="topic"></select><select id="sentiment"></select><select id="kind"></select><input type="search" id="query"><button id="review" aria-pressed="false"></button></div>
+<div id="cards" class="cards" aria-live="polite"></div>
+<div class="grid"><section><h2 id="compare"></h2><div class="legend" id="legend"></div><div id="bars"></div><div id="regions"></div></section><section id="ranking"></section></div>
+<section id="evidence"></section><footer id="footer"></footer>
+</main>
+<script type="application/json" id="payload">@@DATA@@</script>
+<script>
+const $=id=>document.getElementById(id),[data,t]=JSON.parse($('payload').textContent);
+const colors={positive:'#139878',neutral:'#acbbcf',negative:'#ed4562',mixed:'#eba830',uncertain:'#8e70ce'};
+const levels=Object.keys(colors),unique=a=>[...new Set(a)],pct=(n,d)=>d?(100*n/d).toFixed(1)+'%':'—';
+function add(parent,tag,txt='',cls=''){const el=document.createElement(tag);el.textContent=txt;el.className=cls;parent.append(el);return el}
+function rank(rows,field){const m=new Map();for(const r of rows){const key=r[field]||t.missing;m.set(key,(m.get(key)||0)+1)}return [...m].sort((a,b)=>b[1]-a[1])}
+$('stamp').textContent=t.title+'   /   '+data.date;
+$('title').textContent=(data.demo?'['+t.demo+']  ':'')+data.title;
+document.title=data.title+' · '+data.date;
+$('window').textContent=data.window+'　·　'+data.keywords.join(' / ');
+$('scope').textContent=data.coverage;
+$('footer').textContent=t.note+'　'+t.removed+' '+data.removed;
+$('compare').textContent=t.compare;
+for(const k of levels){const node=add($('legend'),'span');add(node,'i').style.background=colors[k];add(node,'span',t[k])}
+const fields=['subject','topic','sentiment','kind'];
+for(const [j,f] of fields.entries()){
+ const s=$(f),label=[t.any,t.topic,t.sentiment,t.fields[1]][j];
+ s.setAttribute('aria-label',label);s.add(new Option(label,''));
+ const values=j===2?levels:j===3?['post','comment']:unique(data.records.map(r=>r[f]));
+ for(const v of values)s.add(new Option(j>=2?t[v]:v,v));
+ s.onchange=render;
+}
+$('query').placeholder=t.query;$('query').setAttribute('aria-label',t.query);$('query').oninput=render;
+$('review').textContent=t.review;$('review').onclick=()=>{$('review').setAttribute('aria-pressed',String($('review').getAttribute('aria-pressed')!=='true'));render()};
+function render(){
+ const q=$('query').value.trim().toLowerCase(),only=$('review').getAttribute('aria-pressed')==='true';
+ const rows=data.records.filter(r=>fields.every(f=>!$(f).value||r[f]===$(f).value)&&(!only||r.review)&&(r.text+' '+r.reason).toLowerCase().includes(q));
+ for(const id of ['cards','bars','regions','ranking','evidence'])$(id).replaceChildren();
+ const neg=rows.filter(r=>r.sentiment==='negative').length;
+ for(const [label,v] of [[t.sample,rows.length],[t.sources,unique(rows.map(r=>r.post_id)).length],[t.negative,neg+'  ·  '+pct(neg,rows.length)],[t.review,rows.filter(r=>r.review).length]]){
+ const card=add($('cards'),'div');add(card,'span',label);add(card,'strong',v)}
+ if(!rows.length)add($('bars'),'small',t.none);
+ for(const [name,n] of rank(rows,'subject')){
+ const group=rows.filter(r=>r.subject===name),line=add($('bars'),'div','','line');
+ add(line,'b',name);add(line,'small',n+' '+t.count);
+ const bar=add($('bars'),'div','','bar'),parts=[];
+ for(const k of levels){
+ const count=group.filter(r=>r.sentiment===k).length;if(!count)continue;
+ const segment=add(bar,'div');segment.style.background=colors[k];segment.style.width=(100*count/n)+'%';
+ segment.title=t[k]+' '+count+' · '+pct(count,n);parts.push(segment.title)}
+ add($('bars'),'small',parts.join('　'))}
+ const regions=rank(rows,'region');if(regions.length){
+ add($('regions'),'b',t.region+'　');for(const [name,n] of regions)add($('regions'),'span',name+' '+n)}
+ for(const [key,label] of [['negative',t.issues],['positive',t.wins]]){
+ const box=add($('ranking'),'div');box.style.marginBottom='20px';add(box,'h2',label);
+ const list=rows.filter(r=>r.sentiment===key);
+ if(!list.length)add(box,'small',t.none);
+ for(const [topic,n] of rank(list,'topic').slice(0,3)){
+ const set=list.filter(r=>r.topic===topic),line=add(box,'div','','line');
+ add(line,'b',topic);add(line,'em',n+' '+t.count,key);
+ add(box,'small',set[0].subject+' · '+set[0].text)}}
+ add($('evidence'),'h2',t.detail+' · '+rows.length);
+ if(!rows.length)add($('evidence'),'p',t.none);
+ for(const r of rows){
+ const d=add($('evidence'),'details'),s=add(d,'summary');
+ add(s,'em',t[r.sentiment],r.sentiment);add(s,'em',r.subject+' / '+r.topic);
+ if(r.review)add(s,'em',t.review,'uncertain');add(s,'span',r.text);
+ add(d,'p',t.fields[6]+' · '+r.reason);
+ add(d,'small',[r.post_id,t[r.kind],r.region||t.missing].join(' · ')+'　');
+ if(r.url){const a=add(d,'a',t.open);a.href=r.url;a.target='_blank';a.rel='noopener noreferrer'}}
+}
+render();
+</script>
+</html>
